@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opiskelijaravintolat</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" type="module"></script>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="header-brand">
+            <span class="brand-icon">🍽️</span>
+            <span class="brand-text">Opiskelijaravintolat</span>
+        </div>
+        <div id="auth-area"></div>
+    </div>
+</header>
+
+<div class="container">
+
+    <section id="filters">
+        <div class="filter-row">
+            <span class="filter-label">Palveluntarjoaja</span>
+            <div class="filter-group" id="company-filters">
+                <button class="filter-btn active" data-company="all">Kaikki</button>
+                <button class="filter-btn" data-company="Sodexo">Sodexo</button>
+                <button class="filter-btn" data-company="Compass Group">Compass Group</button>
+            </div>
+        </div>
+        <div class="filter-row">
+            <span class="filter-label">Kaupunki</span>
+            <div class="filter-group" id="city-filters"></div>
+        </div>
+        <div class="filter-row search-row">
+            <input type="search" id="search-input" placeholder="🔍  Hae ravintolaa…" autocomplete="off">
+        </div>
+    </section>
+
+    <div class="table-wrapper">
+        <table id="target">
+            <thead>
+                <tr>
+                    <th>Nimi</th>
+                    <th class="hide-sm">Osoite</th>
+                    <th>Kaupunki</th>
+                    <th class="hide-sm">Palveluntarjoaja</th>
+                    <th class="th-fav" title="Suosikki">★</th>
+                </tr>
+            </thead>
+            <tbody id="favourites-body"></tbody>
+            <tbody id="restaurant-body"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<dialog id="modal"></dialog>
+<dialog id="auth-modal"></dialog>
+<dialog id="profile-modal"></dialog>
+
+</body>
+</html>
